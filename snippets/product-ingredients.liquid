@@ -1,0 +1,10 @@
+{% liquid
+  assign ingredients = product.metafields.custom.ingredients.value
+%}
+
+{%- if ingredients != blank -%}
+  <div {{ block.shopify_attributes }}>
+    <h2>Ingredients</h2>
+    <p>{{ ingredients | escape }}</p>
+  </div>
+{%- endif -%}
